@@ -2,7 +2,7 @@ name Spaces
 
 on:
   push:
-    branches: [ main ]        # adjust if you use a different default branch
+    branches: main            # adjust if you use a different default branch
   workflow_dispatch:           # allows manual runs from the Actions tab
 
 jobs:
