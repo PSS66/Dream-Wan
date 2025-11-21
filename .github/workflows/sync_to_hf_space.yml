@@ -1,0 +1,42 @@
+name Spaces
+
+on:
+  push:
+    branches: [ main ]        # adjust if you use a different default branch
+  workflow_dispatch:           # allows manual runs from the Actions tab
+
+jobs:
+  sync-to-hub:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository (with LFS)
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0       # full history (recommended for HF sync)
+          lfs: true            # ensure Git LFS files are pulled
+
+      # Optional: verify LFS is set up (useful for debugging)
+      - name: Git LFS status
+        run: |
+          git lfs version || true
+          git lfs ls || true
+
+      # Optional: prevent pushing files >10MB that are not tracked by LFS
+      # Hugging Face Spaces require Git LFS for large files
+      - name: Warn for large files (non-LFS)
+        uses: ActionsDesk/lfs-warning@v2.0
+        with:
+          filesizelimit: 10485760  # 10MB
+        continue-on-error: true     # warn only, do not fail
+        # Reference: HF docs recommend LFS for files >10MB
+
+      # Push to your Space
+      - name: Push to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_USERNAME: admin@pyisoe.com             # TODO: replace
+          SPACE_NAME: https://huggingface.co/spaces/pyisoe/Dream-wan2-2-faster-Pro                # TODO: replace
+        run: |
+          # Use a tokened URL to authenticate the push
+          git push -f https://${HF_USERNAME}:${HF_TOKEN}@huggingface.co/spaces/${HF_USERNAME}/${SPACE_NAME} main
