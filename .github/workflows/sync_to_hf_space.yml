@@ -1,9 +1,11 @@
-name Spaces
+name: Sync to Hugging Face Spaces
 
 on:
   push:
-    branches: - main          # adjust if you use a different default branch
-  workflow_dispatch:           # allows manual runs from the Actions tab
+    branches:
+      - main        # Correct indentation for array
+  workflow_dispatch: # Allows manual trigger
+
 
 jobs:
   sync-to-hub:
